@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student Grade Calculator</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f4f4f4;
+            text-align: center;
+        }
+
+        .container {
+            width: 400px;
+            margin: 50px auto;
+            background: white;
+            padding: 20px;
+            border-radius: 10px;
+            box-shadow: 0px 0px 10px gray;
+        }
+
+        h1 {
+            color: #333;
+        }
+
+        input {
+            width: 90%;
+            padding: 10px;
+            margin: 8px 0;
+        }
+
+        button {
+            padding: 10px 20px;
+            background-color: green;
+            color: white;
+            border: none;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background-color: darkgreen;
+        }
+
+        #result {
+            margin-top: 20px;
+            font-size: 18px;
+        }
+
+        .error {
+            color: red;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <h1>Student Grade Calculator</h1>
+
+        <input type="number" id="sub1" placeholder="Enter Subject 1 Marks">
+        <input type="number" id="sub2" placeholder="Enter Subject 2 Marks">
+        <input type="number" id="sub3" placeholder="Enter Subject 3 Marks">
+        <input type="number" id="sub4" placeholder="Enter Subject 4 Marks">
+        <input type="number" id="sub5" placeholder="Enter Subject 5 Marks">
+
+        <br><br>
+
+        <button onclick="calculateGrade()">
+            Calculate Result
+        </button>
+
+        <div id="result"></div>
+    </div>
+
+    <script>
+        function calculateGrade() {
+
+            let s1 = Number(document.getElementById("sub1").value);
+            let s2 = Number(document.getElementById("sub2").value);
+            let s3 = Number(document.getElementById("sub3").value);
+            let s4 = Number(document.getElementById("sub4").value);
+            let s5 = Number(document.getElementById("sub5").value);
+
+            // Validation
+            let marks = [s1, s2, s3, s4, s5];
+
+            for (let i = 0; i < marks.length; i++) {
+                if (marks[i] < 0 || marks[i] > 100 || isNaN(marks[i])) {
+                    document.getElementById("result").innerHTML =
+                        "<p class='error'>Please enter valid marks (0 - 100) for Subject " + (i + 1) + "</p>";
+                    return;
+                }
+            }
+
+            // Total
+            let total = s1 + s2 + s3 + s4 + s5;
+
+            // Percentage
+            let percentage = total / 5;
+
+            // Grade
+            let grade;
+
+            if (percentage >= 90) {
+                grade = "A";
+            } else if (percentage >= 80) {
+                grade = "B";
+            } else if (percentage >= 70) {
+                grade = "C";
+            } else if (percentage >= 60) {
+                grade = "D";
+            } else {
+                grade = "F";
+            }
+
+            // Pass/Fail
+            let status = percentage >= 40 ? "Pass" : "Fail";
+
+            // Display Result
+            document.getElementById("result").innerHTML = `
+                <h3>Result</h3>
+                <p><strong>Total Marks:</strong> ${total}/500</p>
+                <p><strong>Percentage:</strong> ${percentage.toFixed(2)}%</p>
+                <p><strong>Grade:</strong> ${grade}</p>
+                <p><strong>Status:</strong> ${status}</p>
+            `;
+        }
+    </script>
+    <button onclick="calculateGrade()"></button>
+
+</body>
+</html>
